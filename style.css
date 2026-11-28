@@ -1,0 +1,199 @@
+/* ---------- Palette ---------- */
+:root {
+  color-scheme: dark light;
+  --bg:     #141210;
+  --fg:     #e9e3d5;
+  --muted:  #b8b0a0;
+  --rule:   #3d3830;
+  --accent: #d8ab6a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:     #f7f4ec;
+    --fg:     #1f1c17;
+    --muted:  #6e6656;
+    --rule:   #d6cfbf;
+    --accent: #9c5d14;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.1875rem/1.6 "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 12vh, 8rem) 1.5rem 5rem;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ---------- Links ---------- */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible { outline: 1px dotted var(--accent); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.affil {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.role {
+  color: var(--fg);
+}
+
+/* CV | ORCID | GitHub */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 2.25rem 0;
+  padding: 0;
+}
+
+.links li + li::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin: 0 0.95rem;
+  background: var(--rule);
+  vertical-align: -0.1em;
+}
+
+.lede {
+  margin: 0 0 3rem;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.label {
+  color: var(--muted);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Sections ---------- */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 3rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.entries,
+.results,
+.results ul,
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entries > li,
+.results > li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  column-gap: 1.25rem;
+  line-height: 1.45;
+}
+
+.entries > li { margin-bottom: 0.9rem; }
+.results > li { margin-bottom: 1.5rem; }
+.results ul li { margin-bottom: 0.5rem; }
+
+.plain li { margin-bottom: 0.6rem; line-height: 1.45; }
+
+.year {
+  color: var(--muted);
+  font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+.note { color: var(--muted); }
+
+.src {
+  color: var(--muted);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.item { margin-bottom: 0.9rem; }
+.item p { margin: 0.15rem 0 0; }
+
+/* ---------- Subpage ---------- */
+.back {
+  display: inline-block;
+  margin-bottom: 2.75rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 4.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  body { font-size: 1.0625rem; }
+  h1 { font-size: 1.85rem; }
+  .lede { font-size: 1.125rem; }
+  .entries > li,
+  .results > li {
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 0.9rem;
+  }
+}
