@@ -1,6 +1,7 @@
 /* ---------- Palette ---------- */
+
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --bg:     #141210;
   --fg:     #e9e3d5;
   --muted:  #b8b0a0;
@@ -8,8 +9,18 @@
   --accent: #d8ab6a;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg:     #f7f4ec;
+  --fg:     #1f1c17;
+  --muted:  #6e6656;
+  --rule:   #d6cfbf;
+  --accent: #9c5d14;
+}
+
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
     --bg:     #f7f4ec;
     --fg:     #1f1c17;
     --muted:  #6e6656;
@@ -161,12 +172,6 @@ h2::after {
 
 .note { color: var(--muted); }
 
-.src {
-  color: var(--muted);
-  font-size: 0.88em;
-  white-space: nowrap;
-}
-
 .item { margin-bottom: 0.9rem; }
 .item p { margin: 0.15rem 0 0; }
 
@@ -196,4 +201,37 @@ footer {
     grid-template-columns: 2.75rem 1fr;
     column-gap: 0.9rem;
   }
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  padding: 0.2rem 0.4rem;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle:focus-visible { outline: 1px dotted var(--accent); outline-offset: 3px; }
+
+/* ---------- Print: always black on white ---------- */
+@media print {
+  :root, :root[data-theme] {
+    --bg:     #ffffff;
+    --fg:     #000000;
+    --muted:  #555555;
+    --rule:   #bbbbbb;
+    --accent: #000000;
+  }
+  .theme-toggle { display: none; }
+  main { max-width: none; padding: 0; }
+  a { text-decoration: none; }
 }
